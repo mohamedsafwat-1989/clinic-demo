@@ -1,0 +1,224 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.demo-strip {
+  background: v.$teal-900;
+  color: rgba(255, 255, 255, .86);
+  font-size: .78rem;
+  text-align: center;
+  padding: 7px 14px;
+  letter-spacing: .01em;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(251, 248, 244, .88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color v.$t, box-shadow v.$t, background v.$t;
+
+  &--scrolled {
+    border-bottom-color: v.$line;
+    box-shadow: 0 10px 30px rgba(14, 43, 40, .06);
+  }
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 78px;
+  @include m.container;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(140deg, v.$teal 0%, v.$teal-700 55%, #0b7a6d 100%);
+    box-shadow: 0 10px 22px rgba(14, 114, 104, .26);
+
+    svg { width: 24px; height: 24px; }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+
+    strong {
+      font-family: v.$font-head;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: v.$ink;
+    }
+
+    small {
+      font-size: .72rem;
+      color: v.$muted;
+    }
+  }
+}
+
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  a {
+    display: inline-block;
+    padding: 9px 12px;
+    border-radius: v.$radius-pill;
+    font-size: .93rem;
+    font-weight: 600;
+    color: v.$ink;
+    transition: color v.$t-fast, background v.$t-fast;
+
+    &:hover { color: v.$teal; background: rgba(14, 114, 104, .07); }
+  }
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.header__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: .92rem;
+  color: v.$teal;
+  direction: ltr;
+
+  svg { width: 18px; height: 18px; }
+
+  @include m.down(v.$bp-lg) { display: none; }
+}
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid v.$line;
+  background: v.$surface;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+
+  span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: v.$ink;
+    transition: transform v.$t-fast, opacity v.$t-fast;
+  }
+
+  &[aria-expanded='true'] span {
+    &:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    &:nth-child(2) { opacity: 0; }
+    &:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+}
+
+// زرار الحجز جوه القائمة للموبايل بس
+.nav .nav__cta { display: none; }
+
+@include m.down(v.$bp-lg) {
+  .nav-toggle { display: inline-flex; }
+
+  // بدون backdrop-filter على الموبايل: بيخلي position:fixed جوه الهيدر
+  // يتمسك بصندوق الهيدر مش الشاشة، وكمان أخف في الأداء
+  .header {
+    background: v.$bg;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  // القائمة بقت شاشة كاملة على الموبايل
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: v.$bg;
+    padding: calc(78px + 34px) 20px 32px;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity v.$t-fast, transform v.$t-fast;
+
+    &.is-open {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+  }
+
+  .header__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  // اللوجو وزرار القفل لازم يفضلوا فوق القائمة المفتوحة
+  .brand,
+  .header__actions {
+    position: relative;
+    z-index: 3;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    a {
+      display: block;
+      padding: 18px 4px;
+      border-radius: 0;
+      border-bottom: 1px solid v.$line;
+      font-size: 1.06rem;
+      font-weight: 700;
+
+      &:hover { background: transparent; color: v.$teal; }
+    }
+  }
+
+  .nav .nav__cta {
+    display: flex;
+    width: 100%;
+    margin-top: 26px;
+    justify-content: center;
+    padding-block: 15px;
+  }
+}
+
+// القائمة مفتوحة: نثبت الصفحة ونخفي الزر العائم
+body.nav-open {
+  overflow: hidden;
+
+  .fab { opacity: 0; pointer-events: none; }
+}
+
+@include m.down(v.$bp-xs) {
+  .header__actions .btn--primary { display: none; }
+}

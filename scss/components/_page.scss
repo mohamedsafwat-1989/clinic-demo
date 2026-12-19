@@ -1,0 +1,415 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+/* ============ هيرو الصفحات الداخلية ============ */
+.page-hero {
+  padding: 52px 0 44px;
+  background:
+    radial-gradient(1100px 420px at 88% -10%, rgba(47, 211, 165, .16), transparent 62%),
+    linear-gradient(180deg, v.$bg-tint 0%, v.$bg 100%);
+  border-bottom: 1px solid v.$line;
+
+  @include m.down(v.$bp-sm) { padding: 34px 0 30px; }
+
+  &__title {
+    font-family: v.$font-head;
+    font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: v.$ink;
+    margin: 6px 0 14px;
+    max-width: 22ch;
+  }
+
+  &__lead {
+    font-size: 1.02rem;
+    line-height: 1.9;
+    color: v.$muted;
+    max-width: 62ch;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: .78rem;
+  color: v.$muted;
+  margin-bottom: 16px;
+
+  a {
+    color: v.$teal;
+    font-weight: 600;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  span[aria-hidden] { opacity: .5; }
+}
+
+/* ============ نص ومحتوى ============ */
+.prose {
+  max-width: 64ch;
+
+  h2 {
+    font-family: v.$font-head;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: v.$ink;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-family: v.$font-head;
+    font-size: 1.05rem;
+    margin: 20px 0 8px;
+  }
+
+  p {
+    color: v.$muted;
+    line-height: 1.95;
+    margin-bottom: 14px;
+  }
+
+  ul { display: grid; gap: 10px; }
+}
+
+.muted { color: v.$muted; font-size: .86rem; }
+
+/* ============ بانل وكارت سعر ============ */
+.panel {
+  @include m.card;
+  padding: 26px;
+
+  h2 {
+    font-family: v.$font-head;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+
+  &--price {
+    background: linear-gradient(160deg, #fff 0%, v.$bg-tint 100%);
+    border-color: rgba(14, 114, 104, .16);
+  }
+
+  &__price {
+    font-family: v.$font-head;
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: v.$teal;
+    margin-bottom: 10px;
+  }
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 22px;
+  align-items: start;
+
+  @include m.down(v.$bp-md) { grid-template-columns: 1fr; }
+}
+
+/* ============ خطوات ============ */
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+
+  &__step {
+    @include m.card;
+    padding: 22px;
+
+    h3 {
+      font-family: v.$font-head;
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 12px 0 8px;
+    }
+
+    p { color: v.$muted; font-size: .9rem; line-height: 1.8; }
+  }
+
+  &__num {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: v.$mint-soft;
+    color: v.$teal;
+    font-family: v.$font-head;
+    font-weight: 800;
+  }
+}
+
+/* ============ خدمات قريبة ============ */
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+
+  &__item {
+    @include m.card;
+    padding: 20px;
+    display: grid;
+    gap: 6px;
+    transition: border-color v.$t-fast, transform v.$t-fast;
+
+    strong {
+      font-family: v.$font-head;
+      font-size: 1rem;
+      color: v.$ink;
+    }
+
+    span { color: v.$muted; font-size: .85rem; }
+
+    &:hover {
+      border-color: rgba(14, 114, 104, .3);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* ============ صورة + نص ============ */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: center;
+
+  @include m.down(v.$bp-md) {
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    &__media { order: 1; }
+    &__body { order: 2; }
+  }
+
+  // النص على يمين الصفحة (بداية القراءة) والصورة على الشمال
+  &__body { order: 1; }
+
+  &__media {
+    order: 2;
+    position: relative;
+    border-radius: v.$radius-lg;
+    overflow: hidden;
+    box-shadow: v.$shadow-2;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    inset-inline-start: 16px;
+    bottom: 16px;
+    padding: 8px 14px;
+    border-radius: v.$radius-pill;
+    background: rgba(255, 255, 255, .92);
+    color: v.$teal;
+    font-size: .78rem;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* ============ الأطباء ============ */
+.doctors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  @include m.down(v.$bp-lg) { grid-template-columns: repeat(2, 1fr); }
+  @include m.down(v.$bp-sm) { grid-template-columns: 1fr; }
+}
+
+.doc-card {
+  @include m.card;
+  padding: 0;
+  overflow: hidden;
+
+  &__media {
+    aspect-ratio: 4 / 3;
+    background: v.$bg-tint;
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+
+    &--initials {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(150deg, v.$teal 0%, #0b7a6d 60%, v.$teal-900 100%);
+      color: #fff;
+      font-family: v.$font-head;
+      font-size: 3.4rem;
+      font-weight: 900;
+    }
+  }
+
+  h2 {
+    font-family: v.$font-head;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 18px 20px 4px;
+  }
+
+  &__role {
+    margin: 0 20px 10px;
+    color: v.$teal;
+    font-size: .85rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 20px 14px;
+    color: v.$muted;
+    font-size: .9rem;
+    line-height: 1.8;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 20px 22px;
+
+    li {
+      padding: 5px 11px;
+      border-radius: v.$radius-pill;
+      background: v.$bg-tint;
+      color: v.$muted;
+      font-size: .74rem;
+      font-weight: 700;
+    }
+  }
+}
+
+/* ============ تقييمات ============ */
+.rating-summary {
+  @include m.card;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+
+  &__score {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    min-width: 130px;
+
+    strong { font-family: v.$font-head; font-size: 2.6rem; color: v.$ink; line-height: 1; }
+    span { color: #f0a825; letter-spacing: 2px; }
+    small { color: v.$muted; font-size: .78rem; }
+  }
+
+  &__bars {
+    display: grid;
+    gap: 10px;
+    flex: 1;
+    min-width: 240px;
+
+    li {
+      display: grid;
+      grid-template-columns: 64px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      font-size: .8rem;
+      color: v.$muted;
+
+      i {
+        display: block;
+        height: 8px;
+        border-radius: 99px;
+        background: linear-gradient(90deg, v.$teal, v.$mint);
+        width: var(--w);
+      }
+
+      b { color: v.$ink; font-weight: 700; text-align: end; }
+    }
+  }
+}
+
+/* ============ شريط دعوة للحجز ============ */
+.section--cta { padding-top: 0; }
+
+.cta-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding: 40px;
+  border-radius: v.$radius-lg;
+  background: linear-gradient(135deg, v.$teal-900 0%, v.$teal 55%, #0d8a7c 100%);
+  color: #fff;
+  box-shadow: v.$shadow-2;
+
+  h2 {
+    font-family: v.$font-head;
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+    font-weight: 900;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+
+  p { color: rgba(255, 255, 255, .82); max-width: 52ch; line-height: 1.8; }
+
+  &__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn--ghost {
+    color: #fff;
+    border-color: rgba(255, 255, 255, .45);
+    background: transparent;
+
+    &:hover { background: rgba(255, 255, 255, .12); }
+  }
+
+  @include m.down(v.$bp-sm) { padding: 26px; }
+}
+
+/* ============ كروت الخدمات ============ */
+.card--link {
+  h3 a {
+    color: inherit;
+
+    &:hover { color: v.$teal; }
+  }
+
+  .card__more {
+    display: inline-block;
+    margin-top: 12px;
+    color: v.$teal;
+    font-weight: 700;
+    font-size: .84rem;
+  }
+}
+
+.section__foot {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.doctor__cta { margin-top: 20px; }
+
+/* ============ روابط القائمة النشطة ============ */
+.nav__list a.is-current {
+  color: v.$teal;
+  background: rgba(14, 114, 104, .09);
+}

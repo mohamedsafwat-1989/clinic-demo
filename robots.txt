@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohamedsafwat-1989.github.io/clinic-demo/sitemap.xml

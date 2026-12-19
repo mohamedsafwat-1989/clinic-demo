@@ -1,0 +1,420 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+// ---------- أقسام عامة ----------
+.section {
+  padding: 88px 0;
+
+  @include m.down(v.$bp-sm) { padding: 60px 0; }
+
+  &--tint { background: v.$bg-tint; }
+
+  &--booking {
+    background:
+      radial-gradient(900px 420px at 88% 0%, rgba(47, 211, 165, .16), transparent 62%),
+      radial-gradient(700px 380px at 4% 12%, rgba(14, 114, 104, .1), transparent 60%),
+      v.$bg-tint;
+  }
+
+  &__head {
+    max-width: 640px;
+    margin-bottom: 40px;
+
+    .section__title { margin-top: 12px; }
+    .section__lead { margin-top: 12px; font-size: 1.02rem; }
+  }
+
+  &__title { margin-top: 12px; }
+}
+
+.container {
+  @include m.container;
+
+  &--narrow { max-width: v.$container-narrow; }
+}
+
+// ---------- الهيرو ----------
+.hero {
+  padding: 56px 0 0;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -40px 0 auto;
+    height: 420px;
+    background: radial-gradient(720px 320px at 82% 0%, rgba(47, 211, 165, .18), transparent 70%);
+    pointer-events: none;
+  }
+
+  &__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 54px;
+    align-items: center;
+    @include m.container;
+
+    @include m.down(v.$bp-md) {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+
+  &__title {
+    margin: 18px 0 0;
+    font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  &__lead {
+    margin-top: 18px;
+    max-width: 46ch;
+    font-size: 1.06rem;
+    line-height: 1.9;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 30px;
+    font-size: .88rem;
+    font-weight: 600;
+    color: v.$muted;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: v.$teal;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__media {
+    position: relative;
+
+    img {
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      object-fit: cover;
+      object-position: center 42%;
+      border-radius: v.$radius-lg;
+      box-shadow: v.$shadow-3;
+    }
+  }
+
+  &__card {
+    position: absolute;
+    inset-inline-start: -22px;
+    bottom: 26px;
+    width: 232px;
+    padding: 16px 18px;
+    border-radius: v.$radius;
+    background: rgba(255, 255, 255, .94);
+    backdrop-filter: blur(10px);
+    box-shadow: v.$shadow-2;
+    border: 1px solid rgba(255, 255, 255, .6);
+
+    @include m.down(v.$bp-sm) {
+      inset-inline-start: 12px;
+      bottom: 12px;
+      width: 210px;
+    }
+  }
+
+  &__card-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    strong { display: block; font-size: .92rem; }
+    span { font-size: .82rem; color: v.$muted; }
+  }
+
+  &__card-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: v.$mint-soft;
+    color: v.$teal-700;
+    flex-shrink: 0;
+
+    svg { width: 20px; height: 20px; }
+  }
+
+  &__card-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: .84rem;
+    font-weight: 700;
+    color: v.$teal;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 54px 0 0;
+  padding: 26px 10px;
+  @include m.card;
+  box-shadow: v.$shadow-2;
+
+  li {
+    text-align: center;
+    padding: 6px 10px;
+    border-inline-end: 1px solid v.$line;
+
+    &:last-child { border-inline-end: 0; }
+
+    strong {
+      display: block;
+      font-family: v.$font-head;
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+      font-weight: 900;
+      color: v.$teal;
+    }
+
+    span { font-size: .84rem; color: v.$muted; }
+  }
+
+  @include m.down(v.$bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 36px;
+
+    li {
+      border-inline-end: 0;
+      border-bottom: 1px solid v.$line;
+      padding: 14px 8px;
+
+      &:nth-last-child(-n + 2) { border-bottom: 0; }
+    }
+  }
+}
+
+// ---------- عن الدكتور ----------
+.doctor {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 54px;
+  align-items: center;
+  @include m.container;
+
+  @include m.down(v.$bp-md) {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  &__media {
+    position: relative;
+
+    img {
+      width: 100%;
+      aspect-ratio: 4 / 4.4;
+      object-fit: cover;
+      border-radius: v.$radius-lg;
+      box-shadow: v.$shadow-2;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    inset-inline-end: -18px;
+    bottom: 24px;
+    display: grid;
+    place-items: center;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: v.$surface;
+    box-shadow: v.$shadow-2;
+    text-align: center;
+
+    strong {
+      font-family: v.$font-head;
+      font-size: 1.5rem;
+      color: v.$teal;
+      line-height: 1;
+    }
+
+    span { font-size: .76rem; color: v.$muted; }
+
+    @include m.down(v.$bp-sm) {
+      inset-inline-end: 12px;
+      width: 90px;
+      height: 90px;
+
+      strong { font-size: 1.2rem; }
+    }
+  }
+
+  &__role {
+    margin-top: 6px;
+    font-size: .92rem;
+    font-weight: 600;
+    color: v.$teal;
+  }
+
+  p { margin-top: 14px; line-height: 1.95; }
+}
+
+// ---------- تواصل ----------
+.contact {
+  display: grid;
+  grid-template-columns: 1fr .85fr;
+  gap: 48px;
+  align-items: start;
+  @include m.container;
+
+  @include m.down(v.$bp-md) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  &__address {
+    margin-top: 10px;
+    font-family: v.$font-head;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: v.$ink;
+  }
+
+  &__list {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 26px;
+    font-size: .95rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke: v.$teal;
+      flex-shrink: 0;
+    }
+
+    a { color: v.$ink; direction: ltr; }
+  }
+
+  &__map {
+    position: relative;
+    border-radius: v.$radius-lg;
+    overflow: hidden;
+    box-shadow: v.$shadow-1;
+    border: 1px solid v.$line;
+    background: #eaf3f1;
+
+    svg { width: 100%; height: auto; }
+  }
+
+  &__map-link {
+    position: absolute;
+    inset-inline: 16px;
+    bottom: 16px;
+    display: block;
+    padding: 12px 16px;
+    border-radius: v.$radius-sm;
+    background: rgba(255, 255, 255, .95);
+    box-shadow: v.$shadow-1;
+    font-size: .88rem;
+    font-weight: 700;
+    color: v.$teal;
+    text-align: center;
+  }
+}
+
+.hours {
+  @include m.card;
+  overflow: hidden;
+  font-size: .92rem;
+
+  td {
+    padding: 12px 20px;
+    border-bottom: 1px solid v.$line;
+
+    &:last-child { text-align: end; font-weight: 700; color: v.$ink; }
+  }
+
+  tr:last-child td { border-bottom: 0; }
+
+  tr.is-today {
+    background: rgba(47, 211, 165, .1);
+
+    td:last-child { color: v.$teal; }
+  }
+
+  td.is-closed { color: #a5846f; font-weight: 600; }
+}
+
+// ---------- زر عائم ----------
+.fab {
+  position: fixed;
+  inset-inline-start: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: v.$radius-pill;
+  background: v.$teal;
+  color: #fff;
+  font-family: v.$font-head;
+  font-weight: 700;
+  font-size: .92rem;
+  box-shadow: 0 16px 34px rgba(14, 114, 104, .34);
+
+  svg { width: 20px; height: 20px; }
+  transition: opacity v.$t-fast, transform v.$t-fast;
+
+  // بنخفيه وهو جوه قسم الحجز عشان ما يغطيش المواعيد
+  &.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+  }
+
+  @include m.down(v.$bp-md) { display: inline-flex; }
+}
+
+// مسافة تحت في الموبايل عشان الزرار العائم ما يغطيش المحتوى
+@include m.down(v.$bp-md) {
+  body { padding-bottom: 84px; }
+}
+
+// ---------- ظهور تدريجي ----------
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .6s v.$ease, transform .6s v.$ease;
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

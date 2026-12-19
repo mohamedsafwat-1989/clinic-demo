@@ -1,0 +1,455 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.booking {
+  display: grid;
+  grid-template-columns: 1.2fr .7fr;
+  gap: 22px;
+  align-items: start;
+
+  @include m.down(v.$bp-md) {
+    grid-template-columns: 1fr;
+  }
+
+  &__aside {
+    // لازم يتمدد لطول الصف عشان كارت الملخص يفضل ثابت مع السكرول
+    align-self: stretch;
+
+    @include m.down(v.$bp-md) { align-self: auto; }
+  }
+
+  &__panel {
+    @include m.card;
+    padding: 28px;
+
+    @include m.down(v.$bp-xs) { padding: 20px 16px; }
+  }
+}
+
+// خطوات
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px 7px 10px;
+    border-radius: v.$radius-pill;
+    background: v.$bg-tint;
+    color: v.$muted;
+    font-size: .82rem;
+    font-weight: 700;
+    transition: background v.$t, color v.$t;
+
+    span {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      color: v.$muted;
+      font-size: .76rem;
+      font-family: v.$font-head;
+    }
+
+    &.is-active {
+      background: v.$teal;
+      color: #fff;
+
+      span { background: rgba(255, 255, 255, .22); color: #fff; }
+    }
+
+    &.is-done {
+      background: v.$mint-soft;
+      color: v.$teal-700;
+
+      span { background: #fff; color: v.$teal-700; }
+    }
+  }
+}
+
+// التقويم
+.calendar {
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    strong {
+      font-family: v.$font-head;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+  }
+
+  &__nav {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid v.$line;
+    background: #fff;
+    color: v.$ink;
+    transition: background v.$t-fast, border-color v.$t-fast, color v.$t-fast;
+
+    svg { width: 18px; height: 18px; }
+
+    &:hover:not(:disabled) {
+      background: v.$mint-soft;
+      border-color: rgba(14, 114, 104, .25);
+      color: v.$teal;
+    }
+
+    &:disabled { opacity: .35; cursor: not-allowed; }
+  }
+
+  &__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+
+    span {
+      text-align: center;
+      font-size: .76rem;
+      font-weight: 700;
+      color: v.$muted;
+      padding-bottom: 4px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  &__legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: .78rem;
+    color: v.$muted;
+
+    .lg {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+
+      &--closed { background: #eadfd7; }
+      &--full { background: #d7e3e0; }
+    }
+  }
+}
+
+.day {
+  position: relative;
+  aspect-ratio: 1 / .86;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 1rem;
+  font-weight: 600;
+  color: v.$ink;
+  transition: background v.$t-fast, color v.$t-fast, border-color v.$t-fast, transform v.$t-fast;
+
+  &:hover:not(:disabled) {
+    background: v.$mint-soft;
+    border-color: rgba(14, 114, 104, .2);
+  }
+
+  &--empty { visibility: hidden; }
+
+  &.is-today {
+    border-color: rgba(14, 114, 104, .45);
+    color: v.$teal;
+  }
+
+  &.is-selected {
+    background: v.$teal;
+    border-color: v.$teal;
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(14, 114, 104, .28);
+  }
+
+  &:disabled {
+    color: #c3d0cd;
+    cursor: not-allowed;
+    background: transparent;
+  }
+
+  &.is-closed {
+    color: #d3c4ba;
+    background: #faf5f1;
+  }
+
+  &.is-full {
+    color: #b6c5c2;
+    background: #f4f7f6;
+  }
+}
+
+// المواعيد
+.slots {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid v.$line;
+
+  &__title {
+    font-size: 1rem;
+    margin-bottom: 14px;
+
+    span {
+      font-family: v.$font-body;
+      font-size: .86rem;
+      font-weight: 500;
+      color: v.$muted;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 10px;
+  }
+
+  &__empty {
+    font-size: .9rem;
+    color: v.$coral;
+    margin-top: 4px;
+  }
+}
+
+.slot {
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 1px solid v.$line;
+  background: #fff;
+  font-size: .88rem;
+  font-weight: 600;
+  color: v.$ink;
+  transition: border-color v.$t-fast, background v.$t-fast, color v.$t-fast;
+
+  &:hover:not(:disabled) {
+    border-color: v.$teal;
+    color: v.$teal;
+    background: rgba(47, 211, 165, .08);
+  }
+
+  &.is-selected {
+    background: v.$teal;
+    border-color: v.$teal;
+    color: #fff;
+  }
+
+  &:disabled {
+    color: #b9c6c3;
+    background: #f5f8f7;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+}
+
+// الفورم
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid v.$line;
+
+  @include m.down(v.$bp-xs) { grid-template-columns: 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &--full { grid-column: 1 / -1; }
+
+  label {
+    font-size: .86rem;
+    font-weight: 700;
+    color: v.$ink;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid v.$line;
+    background: #fff;
+    font-size: .95rem;
+    color: v.$ink;
+    transition: border-color v.$t-fast, box-shadow v.$t-fast;
+
+    &::placeholder { color: #9fb2ae; }
+
+    &:focus {
+      outline: none;
+      border-color: v.$teal;
+      box-shadow: 0 0 0 4px rgba(14, 114, 104, .1);
+    }
+  }
+
+  textarea { resize: vertical; min-height: 64px; }
+
+  &__error {
+    min-height: 1.1em;
+    font-size: .78rem;
+    color: v.$coral;
+  }
+
+  &.is-invalid input,
+  &.is-invalid select {
+    border-color: v.$coral;
+    box-shadow: 0 0 0 4px rgba(242, 114, 95, .1);
+  }
+}
+
+.form__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.form__hint {
+  grid-column: 1 / -1;
+  font-size: .82rem;
+  line-height: 1.8;
+  color: v.$muted;
+}
+
+.preview {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px dashed v.$line;
+  border-radius: v.$radius-sm;
+  background: #fbfdfc;
+
+  summary {
+    cursor: pointer;
+    font-size: .86rem;
+    font-weight: 700;
+    color: v.$teal;
+  }
+
+  pre {
+    margin-top: 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: v.$font-body;
+    font-size: .86rem;
+    line-height: 1.9;
+    color: v.$ink;
+  }
+}
+
+// الملخص
+.summary {
+  @include m.card;
+  padding: 22px;
+
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  &__list {
+    div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed v.$line;
+      font-size: .88rem;
+    }
+
+    dt { color: v.$muted; }
+    dd { font-weight: 700; color: v.$ink; text-align: end; }
+  }
+
+  &__clinic {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid v.$line;
+    font-size: .86rem;
+
+    strong { display: block; margin-bottom: 4px; }
+    p { font-size: .84rem; }
+    a { display: inline-block; margin-top: 8px; font-weight: 700; color: v.$teal; }
+  }
+
+  &__hours {
+    margin-top: 6px;
+    font-weight: 600;
+    color: v.$teal-700;
+  }
+
+  &__note {
+    margin-top: 14px;
+    padding: 16px 18px;
+    border-radius: v.$radius;
+    background: rgba(47, 211, 165, .12);
+    border: 1px solid rgba(14, 114, 104, .14);
+    font-size: .84rem;
+
+    strong { display: block; margin-bottom: 4px; }
+    p { font-size: .83rem; line-height: 1.8; color: v.$teal-900; }
+  }
+}
+
+// كارت صغير في العمود الجانبي
+.aside-card {
+  @include m.card;
+  padding: 22px;
+  margin-top: 16px;
+
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  &__list {
+    display: grid;
+    gap: 10px;
+
+    li {
+      position: relative;
+      padding-inline-start: 26px;
+      font-size: .88rem;
+      line-height: 1.7;
+      color: v.$muted;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        top: .45em;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: v.$mint-soft url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e7268' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 4 4L19 7'/%3E%3C/svg%3E") center / 11px no-repeat;
+      }
+    }
+  }
+}

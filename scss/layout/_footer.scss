@@ -1,0 +1,74 @@
+@use '../abstracts/variables' as v;
+@use '../abstracts/mixins' as m;
+
+.footer {
+  background: v.$teal-900;
+  color: rgba(255, 255, 255, .78);
+  padding-top: 56px;
+  margin-top: 0;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr 1fr;
+    gap: 36px;
+    padding-bottom: 40px;
+    @include m.container;
+
+    @include m.down(v.$bp-md) {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  &__brand {
+    p { margin-top: 16px; font-size: .92rem; line-height: 1.9; color: rgba(255, 255, 255, .66); }
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: .95rem;
+
+    a {
+      color: rgba(255, 255, 255, .8);
+      transition: color v.$t-fast;
+
+      &:hover { color: #fff; }
+    }
+  }
+
+  &__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  &__note {
+    font-size: .8rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, .55);
+    max-width: 34ch;
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    padding: 18px 0;
+    font-size: .82rem;
+    color: rgba(255, 255, 255, .55);
+
+    .container { @include m.container; }
+  }
+}
+
+.brand--footer {
+  .brand__mark {
+    background: rgba(255, 255, 255, .1);
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, .18);
+  }
+
+  .brand__text strong { color: #fff; }
+  .brand__text small { color: rgba(255, 255, 255, .6); }
+}

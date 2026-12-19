@@ -1,0 +1,15 @@
+// =========================================================
+//  الملف الرئيسي — بيجمع كل الأجزاء
+//  للتشغيل: sass scss/main.scss css/main.css --style=compressed
+// =========================================================
+@use 'abstracts/variables';
+@use 'abstracts/mixins';
+@use 'base/reset';
+@use 'base/typography';
+@use 'layout/header';
+@use 'layout/footer';
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/booking';
+@use 'components/page';
+@use 'pages/home';

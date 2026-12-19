@@ -1,0 +1,46 @@
+// =========================================================
+//  المتغيرات العامة — كل الألوان والقياسات في مكان واحد
+// =========================================================
+
+// الألوان
+$bg:            #fbf8f4;   // خلفية دافية
+$bg-tint:       #f1f7f5;   // خلفية أقسام فاتحة
+$surface:       #ffffff;
+$ink:           #0e2b28;   // نص أساسي (كحلي مخضر)
+$muted:         #56706c;   // نص ثانوي
+$teal:          #0e7268;   // اللون الأساسي
+$teal-700:      #0a5a52;
+$teal-900:      #073f39;
+$mint:          #2fd3a5;   // لون مساعد
+$mint-soft:     #d8f6ec;
+$coral:         #f2725f;   // تنبيه / خطأ
+$line:          #e4eeeb;
+$whatsapp:      #1fa855;
+
+// الخطوط
+$font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-head: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+// القياسات
+$container: 1180px;
+$container-narrow: 820px;
+$radius-sm: 12px;
+$radius: 18px;
+$radius-lg: 28px;
+$radius-pill: 999px;
+
+// الظلال
+$shadow-1: 0 6px 20px rgba(14, 43, 40, .06);
+$shadow-2: 0 24px 60px rgba(14, 43, 40, .10);
+$shadow-3: 0 30px 80px rgba(14, 43, 40, .14);
+
+// الحركة
+$ease: cubic-bezier(.22, .61, .36, 1);
+$t-fast: .18s $ease;
+$t: .3s $ease;
+
+// نقاط الفصل
+$bp-lg: 1100px;
+$bp-md: 900px;
+$bp-sm: 720px;
+$bp-xs: 520px;
