@@ -71,3 +71,11 @@ p { color: v.$muted; }
   border-radius: v.$radius-sm;
   padding: 14px 18px;
 }
+
+// أرقام وتليفونات: تتقري من الشمال لليمين جوه أي نص عربي
+.num {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  display: inline-block;
+}
